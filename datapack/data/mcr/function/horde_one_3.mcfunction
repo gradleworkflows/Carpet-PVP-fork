@@ -1,5 +1,6 @@
 tag Horde3 add mcr_h
 bot option Horde3 targetbots false
+player Horde3 faction join mcr_horde
 scoreboard players operation Horde3 mcr.hd = Horde3 mcr.d
 data modify storage mcr:h n set value "Horde3"
 scoreboard players operation #hk mcr.v = #hkit mcr.cfg
