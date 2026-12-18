@@ -1,3 +1,4 @@
+scoreboard players set Horde7 mcr.hx 0
 tag Horde7 add mcr_h
 bot option Horde7 targetbots false
 player Horde7 faction join mcr_horde

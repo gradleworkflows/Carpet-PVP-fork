@@ -1,3 +1,4 @@
+scoreboard players set Horde3 mcr.hx 1
 execute if entity @a[name=Horde3] run player Horde3 disconnect
 scoreboard players operation Horde3 mcr.hd = Horde3 mcr.d
 scoreboard players add #hkill mcr.v 1

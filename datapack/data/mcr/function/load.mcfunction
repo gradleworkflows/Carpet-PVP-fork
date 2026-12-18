@@ -19,6 +19,7 @@ scoreboard objectives add mcr.w dummy
 scoreboard objectives add mcr.ar dummy
 scoreboard objectives add mcr.mace dummy
 scoreboard objectives add mcr.hd dummy
+scoreboard objectives add mcr.hx dummy
 scoreboard objectives add mcr.use minecraft.used:minecraft.carrot_on_a_stick
 execute unless score #init mcr.cfg matches 1 run function mcr:defaults
 execute unless score #h mcr.cfg matches 1.. run function mcr:defaults2
