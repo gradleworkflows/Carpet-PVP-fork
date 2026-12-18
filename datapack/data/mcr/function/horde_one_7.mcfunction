@@ -1,4 +1,5 @@
 tag Horde7 add mcr_h
+bot option Horde7 targetbots false
 scoreboard players operation Horde7 mcr.hd = Horde7 mcr.d
 data modify storage mcr:h n set value "Horde7"
 scoreboard players operation #hk mcr.v = #hkit mcr.cfg
