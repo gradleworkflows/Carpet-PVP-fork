@@ -1,3 +1,4 @@
+scoreboard players set #prepon mcr.v 0
 scoreboard players set #horde mcr.cfg 0
 scoreboard players set #hlive mcr.v 0
 schedule clear mcr:horde_round

@@ -10,4 +10,5 @@ execute if score #hn mcr.cfg matches 9.. if entity @a[name=Horde9] run function 
 execute if score #hn mcr.cfg matches 10.. if entity @a[name=Horde10] run function mcr:horde_one_10
 execute as @a[tag=mcr_h] at @s run tp @s ~ ~ ~ facing entity @a[tag=mcr_me,limit=1] eyes
 scoreboard players operation #left mcr.v = #prep mcr.cfg
+scoreboard players set #prepon mcr.v 1
 function mcr:horde_count

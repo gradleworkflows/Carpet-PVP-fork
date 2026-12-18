@@ -2,6 +2,7 @@ scoreboard players add @a mcr.d 0
 scoreboard players enable @a mcr.menu
 execute as @a[scores={mcr.menu=1..}] run function mcr:trigger_handle
 execute as @a[scores={mcr.use=1..}] run function mcr:use_item
+execute if score #prepon mcr.v matches 1 run function mcr:horde_leash
 execute unless score #hlive mcr.v matches 1 run return 0
 execute as @a[tag=mcr_me,limit=1] if score @s mcr.d > @s mcr.hd run function mcr:horde_player_died
 execute if score #hlive mcr.v matches 1 if score Horde1 mcr.d > Horde1 mcr.hd run function mcr:horde_died_1

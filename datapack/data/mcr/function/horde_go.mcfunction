@@ -1,3 +1,4 @@
+scoreboard players set #prepon mcr.v 0
 effect clear @a[tag=mcr_me] resistance
 title @a[tag=mcr_me] title {"text":"FIGHT","color":"red"}
 scoreboard players operation @a[tag=mcr_me] mcr.hd = @a[tag=mcr_me] mcr.d

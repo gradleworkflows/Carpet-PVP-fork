@@ -35,3 +35,4 @@ execute unless score #hn mcr.cfg matches 1..10 run scoreboard players set #hn mc
 execute unless score #hkit mcr.cfg matches 0..3 run scoreboard players set #hkit mcr.cfg 0
 scoreboard players set #bigbusy mcr.v 0
 execute unless score #arena mcr.cfg matches 0..1 run scoreboard players set #arena mcr.cfg 0
+scoreboard players set #prepon mcr.v 0

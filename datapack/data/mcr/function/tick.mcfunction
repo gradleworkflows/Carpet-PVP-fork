@@ -1,4 +1,5 @@
 execute if score #horde mcr.cfg matches 1 run return run function mcr:horde_tick
+execute if score #prepon mcr.v matches 1 run function mcr:small_leash
 scoreboard players add @a mcr.d 0
 scoreboard players enable @a mcr.menu
 execute as @a[scores={mcr.use=1..}] run function mcr:use_item

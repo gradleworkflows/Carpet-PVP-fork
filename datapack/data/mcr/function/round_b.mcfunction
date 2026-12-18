@@ -12,4 +12,5 @@ effect give @a[name=DummyOutput,limit=1] slowness infinite 255 true
 effect give @a resistance infinite 4 true
 title @a title [{"text":"Round ","color":"gold"},{"score":{"name":"#round","objective":"mcr.v"},"color":"gold"}]
 scoreboard players operation #left mcr.v = #prep mcr.cfg
+scoreboard players set #prepon mcr.v 1
 function mcr:count
