@@ -1,7 +1,7 @@
 import math
 F='datapack/data/mcr/function/'
 def w(name,lines): open(F+name+'.mcfunction','w').write("\n".join(lines)+"\n")
-first=open('/home/claude/gen/first.txt').read().split()
+first=open('tools/first.txt').read().split()
 A1,F1=first
 
 # ---------------- big arena control ----------------

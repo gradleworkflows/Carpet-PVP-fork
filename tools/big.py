@@ -121,4 +121,4 @@ for i,nm in enumerate(allsteps):
     L.append(f"schedule function mcr:big/{nxt} 3t" if nxt else "function mcr:big_done")
     w(nm,L)
 print(sa[0],sf[0],ss[0],len(allsteps),"steps")
-open('/home/claude/gen/first.txt','w').write(sa[0]+" "+sf[0])
+open('tools/first.txt','w').write(sa[0]+" "+sf[0])
