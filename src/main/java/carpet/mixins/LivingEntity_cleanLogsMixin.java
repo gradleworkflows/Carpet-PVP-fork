@@ -1,0 +1,31 @@
+package carpet.mixins;
+
+import carpet.CarpetSettings;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
+
+@Mixin(LivingEntity.class)
+public abstract class LivingEntity_cleanLogsMixin extends Entity
+{
+
+    public LivingEntity_cleanLogsMixin(EntityType<?> type, Level world)
+    {
+        super(type, world);
+    }
+
+    @Redirect(method = "die", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;hasCustomName()Z"))
+    private boolean shouldLogDeaths(LivingEntity livingEntity)
+    {
+        return livingEntity.hasCustomName()
+            && CarpetSettings.cleanLogs
+            && livingEntity.level() instanceof final ServerLevel serverLevel
+            && serverLevel.getGameRules().get(GameRules.SHOW_DEATH_MESSAGES);
+    }
+}

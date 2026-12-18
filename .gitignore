@@ -1,0 +1,61 @@
+# Gradle
+.gradle/
+build/
+classes/
+out/
+run/
+logs/
+remappedSrc/
+publish/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.shelf/
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+*.code-workspace
+
+# Eclipse
+*.launch
+
+# OS/Tools
+.DS_Store
+Thumbs.db
+
+# Docs (local only)
+WIKI.md
+
+# Crush workspace
+.crush/
+
+# Server
+server.properties
+eula.txt
+ops.txt
+whitelist.txt
+banned-players.txt
+banned-ips.txt
+logs/
+crash-reports/
+world/
+world_nether/
+world_the_end/
+*.log
+hs_err_pid*.log
+debug.log
+crash-reports/
+crash-reports/*.log
+latest.log
+debug.log
+.github/copilot-instructions.md
+compile-debug.txt
+compile-log.txt
+compile-stack.txt
+rotatecommand-javap.txt
+icon.png

@@ -1,0 +1,9 @@
+# Treat Scarpet files as their own (avoid skewing to Python)
+*.sc linguist-language=Scarpet
+*.scl linguist-language=Scarpet
+
+# Demote any incidental Python from language stats
+*.py linguist-vendored
+*.py linguist-detectable=false
+src/main/java/carpet/pvp/selftest/ScenarioIndex.java merge=union
+src/main/java/carpet/pvp/style/StyleIndex.java merge=union

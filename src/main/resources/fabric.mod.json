@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "carpet",
+  "version": "${version}",
+  "name": "Carpet PVP",
+  "description": "Carpet with some PVP tweaks",
+  "authors": [
+    "AndrewCTF, gnembon, TheobaldTheBird, redbuc, Welepi"
+  ],  "contact": {
+    "homepage": "https://github.com/AndrewCTF/Carpet-PvP",
+    "issues": "https://github.com/AndrewCTF/Carpet-PvP/issues",
+    "sources": "https://github.com/AndrewCTF/Carpet-PvP"
+  },
+
+  "license": "MIT",
+  "icon": "assets/carpet/icon.png",
+
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "carpet.pvp.PvpClientInitializer"
+    ],
+    "walksylib": [
+      "carpet.client.BotPanel"
+    ],
+    "server": [
+      "carpet.utils.CarpetRulePrinter"
+    ],
+    "main": [
+      "carpet.CarpetServer::onGameStarted",
+      "carpet.pvp.PvpInitializer"
+    ]
+  },
+  "mixins": [
+    "carpet.mixins.json"
+  ],
+  "accessWidener" : "carpet.accesswidener",
+  "depends": {
+    "minecraft": "${minecraft_dependency}",
+    "fabricloader": ">=0.19.2",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
