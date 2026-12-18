@@ -1,4 +1,4 @@
-execute if entity @a[name=Horde2] run player Horde2 kill
+execute if entity @a[name=Horde2] run player Horde2 disconnect
 scoreboard players operation Horde2 mcr.hd = Horde2 mcr.d
 scoreboard players add #hkill mcr.v 1
 scoreboard players operation #hrem mcr.v = #hn mcr.cfg
