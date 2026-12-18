@@ -55,6 +55,8 @@ public final class Tempo
     private boolean traded;
     private int side = 1;
     private int nextGuard;
+    /** Ticks of the one sidestep a bot without a shield makes under a diver. */
+    private int dodge;
 
     public Tempo(EntityPlayerMPFake bot)
     {
@@ -243,7 +245,7 @@ public final class Tempo
             end(AFTER_BACK);
             return;
         }
-        pack.lookAt(foe.getEyePosition());
+        Gaze.turnToward(bot, foe.getEyePosition(), 30.0F);
         pack.setSprinting(false);
         pack.setForward(-1.0F);
         if (timer % 12 == 0)
@@ -285,6 +287,7 @@ public final class Tempo
         pack.stopMovement();
         phase = Phase.GUARD;
         timer = 0;
+        dodge = 0;
         side = bot.getRandom().nextBoolean() ? 1 : -1;
     }
 
@@ -302,23 +305,35 @@ public final class Tempo
             nextGuard = bot.tickCount + 30;
             return;
         }
-        pack.lookAt(foe.getEyePosition());
+        Gaze.turnToward(bot, foe.getEyePosition(), 30.0F);
         if (body != null && body.hasShield())
         {
+            // The shield is held in the main hand, the totem stays in the offhand.
             pack.setSprinting(false);
             pack.setForward(0.0F);
             pack.setStrafing(0.0F);
             body.raiseShield();
         }
-        else if (dist < 12.0D)
+        else if (dist < 9.0D && foe.getY() - bot.getY() < 9.0D)
         {
-            pack.setSprinting(true);
-            pack.setForward(0.0F);
-            pack.setStrafing(1.0F * side);
-            if (timer % 10 == 0)
+            // No shield: one sidestep, late, in one direction, the way a person leaves the spot under a diver.
+            if (dodge++ < 14)
             {
-                side = -side;
+                pack.setSprinting(true);
+                pack.setForward(0.0F);
+                pack.setStrafing(1.0F * side);
             }
+            else
+            {
+                pack.setSprinting(false);
+                pack.setStrafing(0.0F);
+            }
+        }
+        else
+        {
+            pack.setSprinting(false);
+            pack.setForward(0.0F);
+            pack.setStrafing(0.0F);
         }
         timer++;
     }

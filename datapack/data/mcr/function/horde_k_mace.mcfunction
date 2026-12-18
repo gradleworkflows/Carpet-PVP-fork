@@ -21,6 +21,7 @@ $item replace entity $(n) hotbar.3 with minecraft:wind_charge 64
 $item replace entity $(n) hotbar.4 with minecraft:wind_charge 64
 $item replace entity $(n) hotbar.5 with minecraft:ender_pearl 16
 $item replace entity $(n) hotbar.6 with minecraft:cobweb 32
+$item replace entity $(n) hotbar.7 with minecraft:shield
 $item replace entity $(n) inventory.0 with minecraft:totem_of_undying
 $item replace entity $(n) inventory.1 with minecraft:totem_of_undying
 $item replace entity $(n) inventory.2 with minecraft:totem_of_undying

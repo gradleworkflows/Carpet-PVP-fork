@@ -197,6 +197,9 @@ public final class Perception
     private long targetHurtTick = Long.MIN_VALUE;
     /** Game tick of the tick that was observed last. */
     private long now;
+    /** How far off the bot reads the direction the target looks in: nobody reads another player's crosshair exactly. */
+    private float yawBlur;
+    private float pitchBlur;
 
     /** The bot's own state, current. */
     public Snapshot self()
@@ -240,6 +243,7 @@ public final class Perception
             return;
         }
         fill(scratch, enemy);
+        blurAim(bot, enemy);
         noteDamage(scratch.healthTotal());
         scratch.ticksSinceSwing = countSwing(target.latest(), scratch, targetSwings);
         targetSwings = scratch.ticksSinceSwing;
@@ -249,6 +253,18 @@ public final class Perception
             scratch.attackCharge = chargeOf(scratch.ticksSinceSwing, scratch.attackSpeed);
         }
         target.record(scratch);
+    }
+
+    /** A slow random drift of up to about 14 degrees sideways and 9 up or down, larger the further away the target is. */
+    private void blurAim(EntityPlayerMPFake bot, LivingEntity enemy)
+    {
+        yawBlur = yawBlur * 0.97F + (bot.getRandom().nextFloat() - 0.5F) * 6.0F;
+        pitchBlur = pitchBlur * 0.97F + (bot.getRandom().nextFloat() - 0.5F) * 4.0F;
+        yawBlur = Math.max(-14.0F, Math.min(14.0F, yawBlur));
+        pitchBlur = Math.max(-9.0F, Math.min(9.0F, pitchBlur));
+        float scale = (float) Math.max(0.5D, Math.min(2.0D, bot.distanceTo(enemy) / 8.0D));
+        scratch.yaw += yawBlur * scale;
+        scratch.pitch = Math.max(-90.0F, Math.min(90.0F, scratch.pitch + pitchBlur * scale));
     }
 
     /**
@@ -301,6 +317,8 @@ public final class Perception
     /** Forgets the history of both sides. */
     public void reset()
     {
+        yawBlur = 0.0F;
+        pitchBlur = 0.0F;
         self.reset();
         target.reset();
         selfSwings = 0;

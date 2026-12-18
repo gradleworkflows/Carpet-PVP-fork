@@ -17,7 +17,7 @@ $item replace entity $(n) weapon.offhand with minecraft:totem_of_undying
 $item replace entity $(n) hotbar.0 with minecraft:netherite_sword[enchantments={sharpness:5,unbreaking:3,fire_aspect:2,mending:1}]
 $item replace entity $(n) hotbar.1 with minecraft:mace[enchantments={density:5,unbreaking:3,mending:1}]
 $item replace entity $(n) hotbar.2 with minecraft:golden_apple 55
-$item replace entity $(n) hotbar.3 with minecraft:cobweb 64
+$item replace entity $(n) hotbar.3 with minecraft:shield
 $item replace entity $(n) hotbar.4 with minecraft:tnt_minecart
 $item replace entity $(n) hotbar.5 with minecraft:bow[enchantments={power:5,flame:1,unbreaking:3}]
 $item replace entity $(n) hotbar.6 with minecraft:crossbow[enchantments={quick_charge:3,unbreaking:3,piercing:4}]

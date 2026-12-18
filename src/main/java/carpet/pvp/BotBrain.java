@@ -125,7 +125,7 @@ public final class BotBrain
         styleKind = switchStyle(cfg);
 
         // 2b) Restock: a shulker box is gone through when the enemy is far enough off for a player to bother.
-        LivingEntity foe = resolveTarget(cfg);
+        LivingEntity foe = seeing(resolveTarget(cfg), pack);
         if (restock.tick(cfg, foe))
         {
             if (!restocking)
@@ -255,6 +255,61 @@ public final class BotBrain
         }
         double dy = foe.getY() - bot.getY();
         return dy < 2.5 && bot.distanceTo(foe) <= 8.0;
+    }
+
+    // ---- vision: a bot sees what is in front of it, and has to look for the rest ---------------------------------
+
+    /** Ticks a target that left the field of view is still followed from memory. */
+    private static final int MEMORY_TICKS = 25;
+    /** Degrees the head turns per tick while it searches, about what a quick flick of a mouse gives. */
+    private static final float SEARCH_STEP = 22.0F;
+    private int lostTicks;
+    private net.minecraft.world.phys.Vec3 lastKnown;
+    private int scanSide = 1;
+
+    /**
+     * The target as far as the bot can see it. Something in front of the bot, something that hit it a moment ago and
+     * something touching it is seen; something behind it is not, and the bot has to turn to find it. A bot in the air
+     * keeps its target, because a flier looks around freely.
+     */
+    private LivingEntity seeing(LivingEntity foe, EntityPlayerActionPack pack)
+    {
+        if (foe == null || !foe.isAlive())
+        {
+            lostTicks = 0;
+            lastKnown = null;
+            return foe;
+        }
+        boolean aware = !bot.onGround() || bot.isFallFlying() || foe.isFallFlying() || bot.hurtTime > 0
+                || bot.tickCount - bot.getLastHurtByMobTimestamp() < 30 || bot.distanceTo(foe) < 2.2D
+                || Gaze.inView(bot, foe.getEyePosition());
+        if (aware)
+        {
+            lostTicks = 0;
+            lastKnown = foe.getEyePosition();
+            return foe;
+        }
+        lostTicks++;
+        if (lostTicks <= MEMORY_TICKS)
+        {
+            return foe;
+        }
+        // Out of sight and out of memory: stop, turn toward where it was last seen, then sweep around.
+        pack.stopMovement();
+        pack.setSprinting(false);
+        if (lastKnown != null && !Gaze.inView(bot, lastKnown))
+        {
+            Gaze.turnToward(bot, lastKnown, SEARCH_STEP);
+        }
+        else
+        {
+            if (lostTicks % 40 == 0)
+            {
+                scanSide = -scanSide;
+            }
+            pack.look(bot.getYRot() + 14.0F * scanSide, bot.getXRot());
+        }
+        return null;
     }
 
     private void applySurvival(BotPvpConfig cfg, EntityPlayerActionPack pack)

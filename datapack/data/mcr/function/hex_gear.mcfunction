@@ -7,6 +7,7 @@ item replace entity @s hotbar.0 with minecraft:netherite_sword[enchantments={sha
 item replace entity @s hotbar.1 with minecraft:crossbow[enchantments={quick_charge:3,multishot:1,unbreaking:3,mending:1}]
 item replace entity @s hotbar.2 with minecraft:golden_apple 64
 item replace entity @s hotbar.3 with minecraft:ender_pearl 16
+item replace entity @s hotbar.5 with minecraft:shield
 item replace entity @s hotbar.4 with minecraft:wind_charge 64
 item replace entity @s inventory.0 with minecraft:totem_of_undying
 item replace entity @s inventory.1 with minecraft:totem_of_undying
