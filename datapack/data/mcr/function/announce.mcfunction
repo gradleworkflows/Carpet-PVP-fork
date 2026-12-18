@@ -1,0 +1,5 @@
+tellraw @a [{"text":"--- Round ","color":"gold"},{"score":{"name":"#round","objective":"mcr.v"},"color":"gold"},{"text":" ---","color":"gold"}]
+tellraw @a [{"text":"Bot: ","color":"yellow"},{"nbt":"tier","storage":"mcr:r","color":"white"},{"text":", ","color":"gray"},{"nbt":"style","storage":"mcr:r","color":"white"},{"text":", weak at: ","color":"gray"},{"nbt":"weak","storage":"mcr:r","color":"white"}]
+execute if score #kitmode mcr.cfg matches 0 run tellraw @a [{"text":"Bot gear: ","color":"yellow"},{"nbt":"bot[]","storage":"mcr:r","separator":", ","color":"white"}]
+execute if score #kitmode mcr.cfg matches 0 if score #pkit mcr.cfg matches 1 run tellraw @a [{"text":"Your gear: ","color":"aqua"},{"nbt":"me[]","storage":"mcr:r","separator":", ","color":"white"}]
+execute unless score #kitmode mcr.cfg matches 0 run tellraw @a [{"text":"Kit for both: ","color":"aqua"},{"nbt":"kitname","storage":"mcr:r","color":"white"}]

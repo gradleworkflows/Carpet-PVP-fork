@@ -1,0 +1,6 @@
+$item replace entity @s armor.head with $(m)_helmet[$(a)]
+$item replace entity @s armor.chest with $(m)_chestplate[$(a)]
+$item replace entity @s armor.legs with $(m)_leggings[$(a)]
+$item replace entity @s armor.feet with $(m)_boots[$(a)]
+$item replace entity @s $(mace) with mace[$(w)]
+$item replace entity @s $(sword) with $(m)_sword[$(s)]

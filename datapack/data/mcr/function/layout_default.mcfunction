@@ -1,0 +1,8 @@
+data modify storage mcr:layout mace set value "hotbar.0"
+data modify storage mcr:layout sword set value "hotbar.1"
+data modify storage mcr:layout wind set value "hotbar.2"
+data modify storage mcr:layout axe set value "hotbar.3"
+data modify storage mcr:layout pearl set value "hotbar.4"
+data modify storage mcr:layout fw set value "hotbar.5"
+data modify storage mcr:layout gap set value "hotbar.6"
+data modify storage mcr:layout elytra set value "hotbar.8"

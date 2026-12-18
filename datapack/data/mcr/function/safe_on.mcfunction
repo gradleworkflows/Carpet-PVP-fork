@@ -1,0 +1,2 @@
+carpet optimizedTNT true
+carpet explosionNoBlockDamage true

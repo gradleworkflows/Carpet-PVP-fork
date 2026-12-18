@@ -1,0 +1,15 @@
+data modify storage mcr:r kitname set value "Netherite sword PvP"
+scoreboard players set #maxed mcr.v 0
+item replace entity @s armor.head with minecraft:netherite_helmet[enchantments={protection:4,respiration:3,aqua_affinity:1,unbreaking:3,mending:1}]
+item replace entity @s armor.chest with minecraft:netherite_chestplate[enchantments={protection:4,unbreaking:3,mending:1}]
+item replace entity @s armor.legs with minecraft:netherite_leggings[enchantments={protection:4,unbreaking:3,mending:1}]
+item replace entity @s armor.feet with minecraft:netherite_boots[enchantments={protection:4,feather_falling:4,depth_strider:3,unbreaking:3,mending:1}]
+item replace entity @s weapon.offhand with minecraft:shield[enchantments={unbreaking:3,mending:1}]
+item replace entity @s inventory.0 with minecraft:totem_of_undying
+item replace entity @s inventory.1 with minecraft:totem_of_undying
+item replace entity @s hotbar.7 with minecraft:golden_apple 32
+item replace entity @s hotbar.6 with minecraft:ender_pearl 8
+item replace entity @s hotbar.0 with minecraft:netherite_sword[enchantments={sharpness:5,sweeping_edge:3,fire_aspect:2,looting:3,unbreaking:3,mending:1}]
+item replace entity @s hotbar.1 with minecraft:netherite_axe[enchantments={sharpness:5,efficiency:5,unbreaking:3,mending:1}]
+item replace entity @s hotbar.2 with minecraft:cobweb 16
+item replace entity @s hotbar.3 with minecraft:water_bucket
