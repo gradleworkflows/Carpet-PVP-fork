@@ -40,9 +40,6 @@ execute if score @s mcr.menu matches 701 run function mcr:bstyle_1
 execute if score @s mcr.menu matches 702 run function mcr:bstyle_2
 execute if score @s mcr.menu matches 703 run function mcr:bstyle_3
 execute if score @s mcr.menu matches 704 run function mcr:bstyle_4
-scoreboard players set @s mcr.menu 0
-scoreboard players set @s mcr.menu 0
-scoreboard players set @s mcr.menu 0
 execute if score @s mcr.menu matches 800 run function mcr:big_build
 execute if score @s mcr.menu matches 801 run function mcr:big_center
 execute if score @s mcr.menu matches 802 run function mcr:big_restore
@@ -64,4 +61,6 @@ execute if score @s mcr.menu matches 821 run function mcr:horde_kit1
 execute if score @s mcr.menu matches 822 run function mcr:horde_kit2
 execute if score @s mcr.menu matches 823 run function mcr:horde_kit3
 execute if score @s mcr.menu matches 824 run function mcr:horde_kit4
+execute if score @s mcr.menu matches 840 run function mcr:arena_small
+execute if score @s mcr.menu matches 841 run function mcr:arena_big
 scoreboard players set @s mcr.menu 0

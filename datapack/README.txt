@@ -142,3 +142,8 @@ CROSSBOW HEXER (new bot style and horde kit)
 
  It also carries 7-star firework rockets (multi-colour large balls, 5 + 2 per star damage each): after the debuffs are on, the crossbow
  loads rockets, which fly straight at 1.6 b/tick and burst on impact. Multishot fires three at once, so it is a close range weapon.
+
+ARENAS (one round system)
+ Menu: Arena [Small] [Big]. Same rounds, prep time, first-to-N, auto next round and score in both.
+ Big arena: Enemies [1..10], enemy kit = the Bot style buttons (Auto = mixed). Crossbow + TNT cart only works in the big arena.
+ Start any game as usual (Game: First to N / endless). Stop and Lobby end big-arena fights too.

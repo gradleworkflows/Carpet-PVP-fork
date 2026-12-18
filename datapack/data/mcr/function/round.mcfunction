@@ -1,3 +1,6 @@
+execute if score #arena mcr.cfg matches 1 run return run function mcr:big_round
+scoreboard players set #horde mcr.cfg 0
+execute if score #bstyle mcr.cfg matches 3 run function mcr:bstyle_0
 execute unless entity @e[type=marker,tag=mcr_p] run return run tellraw @a {"text":"Set the start points first: /function mcr:setspawn_auto","color":"red"}
 scoreboard players add #round mcr.v 1
 clear @a[name=!DummyOutput] minecraft:feather[custom_data~{mcr_feather:1b}]

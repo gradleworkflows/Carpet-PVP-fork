@@ -12,4 +12,5 @@ execute if entity @a[name=Horde7] run player Horde7 kill
 execute if entity @a[name=Horde8] run player Horde8 kill
 execute if entity @a[name=Horde9] run player Horde9 kill
 execute if entity @a[name=Horde10] run player Horde10 kill
-schedule function mcr:horde_round 140t
+execute if score #ft mcr.cfg matches 1.. if score Bot mcr.score >= #ft mcr.cfg run return run function mcr:match_lost
+execute if score #auto mcr.cfg matches 1 run function mcr:queue

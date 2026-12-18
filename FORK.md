@@ -11,6 +11,9 @@ Based on Carpet PvP 26.2-18 (Fabric, Minecraft 26.2, Java 25). The upstream READ
 
 ## Data pack (`datapack/`, namespace `mcr`)
 Menu (`/trigger mcr.menu`), 1v1 arena, big oval arena with spikes and skulls, horde fights (up to 10 enemies), kits (mace, sword, xbow cart, crossbow hexer). Copy the `datapack` folder into the world's `datapacks` folder (see `datapack/README.txt`).
-`tools/big.py` and `tools/horde.py` generate the big-arena and horde functions; run `python3 tools/horde.py` from the repo root to regenerate.
+`tools/big.py` generates the big-arena build functions (`function/big/`). The horde functions and the menu are hand-maintained now, edit them directly.
+
+### One round system, two arenas
+`#arena` (menu: Arena Small / Big, `mcr:arena_small`, `mcr:arena_big`) picks where rounds happen. Both use the same flow: `mcr:round`, prep countdown, first-to-N or endless, auto next round, You/Bot score, lobby at the end. In the big arena `round` hands over to `big_round` (repairs the arena, spawns 1 to 10 enemies). The Bot style buttons choose the enemy kit in both arenas. Crossbow + TNT cart is refused in the small arena.
 
 Not all of this has been tested in game yet.
