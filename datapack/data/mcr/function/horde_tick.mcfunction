@@ -13,6 +13,7 @@ execute if score Horde7 mcr.hx matches 1 if entity @a[name=Horde7] run player Ho
 execute if score Horde8 mcr.hx matches 1 if entity @a[name=Horde8] run player Horde8 disconnect
 execute if score Horde9 mcr.hx matches 1 if entity @a[name=Horde9] run player Horde9 disconnect
 execute if score Horde10 mcr.hx matches 1 if entity @a[name=Horde10] run player Horde10 disconnect
+execute if entity @a[name=DummyOutput] run player DummyOutput disconnect
 execute unless score #hlive mcr.v matches 1 run return 0
 execute as @a[tag=mcr_me,limit=1] if score @s mcr.d > @s mcr.hd run function mcr:horde_player_died
 execute if score #hlive mcr.v matches 1 if score Horde1 mcr.d > Horde1 mcr.hd run function mcr:horde_died_1
