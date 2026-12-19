@@ -807,6 +807,10 @@ public class EntityPlayerMPFake extends ServerPlayer
      * Respawn method for fake players
      */
     public void respawn() {
+        // A bot that was disconnected on the tick it died is gone for good; bringing it back here
+        // (unsetRemoved + teleport) would leave a ghost that keeps reappearing.
+        net.minecraft.server.MinecraftServer srv = this.level().getServer();
+        if (srv == null || srv.getPlayerList().getPlayer(this.getUUID()) != this) return;
         try {
             LOGGER.debug("Respawning fake player {}", getName().getString());
             resetDeathStateForRespawn();
