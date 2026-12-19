@@ -955,6 +955,12 @@ public class EntityPlayerMPFake extends ServerPlayer
 
     @Override
     public boolean hurtServer(ServerLevel serverLevel, DamageSource source, float f) {
+        // Faction allies never hurt each other: swings, mace smashes, arrows, rockets and blasts that
+        // trace back to a bot of the same faction do nothing (the enemy bots of one horde share one).
+        if (source.getEntity() instanceof EntityPlayerMPFake ally && ally != this
+                && carpet.pvp.FactionManager.areFriendly(this.getUUID(), ally.getUUID())) {
+            return false;
+        }
         // Record the attacker so the combat-AI revenge logic can retaliate.
         if (f > 0.0f && source.getEntity() instanceof LivingEntity attacker && attacker != this) {
             noteDamage();
