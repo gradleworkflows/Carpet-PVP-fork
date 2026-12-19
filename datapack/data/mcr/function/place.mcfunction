@@ -1,2 +1,2 @@
 execute at @e[type=marker,tag=mcr_b,limit=1] as @a[name=DummyOutput,limit=1] run tp @s ~ ~ ~ facing entity @e[type=marker,tag=mcr_p,limit=1]
-execute at @e[type=marker,tag=mcr_p,limit=1] as @a[name=!DummyOutput,limit=1] run tp @s ~ ~ ~ facing entity @e[type=marker,tag=mcr_b,limit=1]
+execute at @e[type=marker,tag=mcr_p,limit=1] as @a[name=!DummyOutput,name=!Horde1,name=!Horde2,name=!Horde3,name=!Horde4,name=!Horde5,name=!Horde6,name=!Horde7,name=!Horde8,name=!Horde9,name=!Horde10,limit=1] run tp @s ~ ~ ~ facing entity @e[type=marker,tag=mcr_b,limit=1]

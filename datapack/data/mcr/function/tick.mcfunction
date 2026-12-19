@@ -17,7 +17,7 @@ execute as @a[scores={mcr.menu=1..}] run function mcr:trigger_handle
 execute as @a[tag=mcr_edit] at @s unless entity @e[type=marker,tag=mcr_kc,distance=..14] run function mcr:kitedit_end_one
 execute unless entity @a[name=DummyOutput] run return 0
 execute store result score #bd mcr.v run scoreboard players get DummyOutput mcr.d
-execute store result score #pd mcr.v run scoreboard players get @a[name=!DummyOutput,limit=1] mcr.d
+execute store result score #pd mcr.v run scoreboard players get @a[name=!DummyOutput,name=!Horde1,name=!Horde2,name=!Horde3,name=!Horde4,name=!Horde5,name=!Horde6,name=!Horde7,name=!Horde8,name=!Horde9,name=!Horde10,limit=1] mcr.d
 scoreboard players set #bk mcr.v 0
 scoreboard players set #pk mcr.v 0
 execute if score #bd mcr.v > #bdl mcr.v run scoreboard players set #bk mcr.v 1
