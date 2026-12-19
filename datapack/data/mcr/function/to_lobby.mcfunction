@@ -1,3 +1,4 @@
+function mcr:quiet_off
 execute unless data storage mcr:lobby x unless entity @e[type=marker,tag=mcr_lobby] run return run tellraw @a {"text":"No lobby yet: stand where it should be and run /function mcr:setlobby","color":"red"}
 function mcr:stop
 function mcr:horde_purge

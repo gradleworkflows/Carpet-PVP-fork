@@ -1,3 +1,4 @@
+function mcr:quiet_on
 execute if score #hn mcr.cfg matches 1.. if entity @a[name=Horde1] run function mcr:horde_one_1
 execute if score #hn mcr.cfg matches 2.. if entity @a[name=Horde2] run function mcr:horde_one_2
 execute if score #hn mcr.cfg matches 3.. if entity @a[name=Horde3] run function mcr:horde_one_3

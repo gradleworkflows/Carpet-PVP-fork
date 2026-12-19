@@ -1,3 +1,4 @@
+function mcr:quiet_off
 schedule clear mcr:round
 schedule clear mcr:count
 scoreboard players set #wasbig mcr.v 0

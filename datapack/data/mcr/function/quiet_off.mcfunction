@@ -1,0 +1,2 @@
+gamerule send_command_feedback true
+gamerule log_admin_commands true

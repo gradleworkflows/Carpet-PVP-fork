@@ -1,3 +1,4 @@
+function mcr:quiet_on
 execute unless entity @a[name=DummyOutput] run return run tellraw @a {"text":"DummyOutput is not in the world. Spawn it with /bot spawn DummyOutput mace expert and run mcr:round again.","color":"red"}
 scoreboard players operation #elo mcr.v = #lo mcr.cfg
 scoreboard players operation #ehi mcr.v = #hi mcr.cfg
