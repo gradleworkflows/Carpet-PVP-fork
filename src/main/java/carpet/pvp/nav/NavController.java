@@ -494,7 +494,7 @@ public final class NavController
         {
             return;
         }
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),
                 "function dummy:placed_add {x:" + pos.getX() + ",y:" + pos.getY() + ",z:" + pos.getZ() + "}");
     }
 

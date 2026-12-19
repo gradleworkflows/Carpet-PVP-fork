@@ -221,7 +221,7 @@ public final class WebTrap
         if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD) return;
         MinecraftServer server = level.getServer();
         if (server == null) return;
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),
                 "function dummy:placed_add {x:" + pos.getX() + ",y:" + pos.getY() + ",z:" + pos.getZ() + "}");
     }
 
