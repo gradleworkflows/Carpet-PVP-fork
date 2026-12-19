@@ -1,3 +1,4 @@
+execute if entity @a[name=horde3] run player horde3 disconnect
 execute if entity @a[name=Horde1] run player Horde1 disconnect
 execute if entity @a[name=Horde2] run player Horde2 disconnect
 execute if entity @a[name=Horde3] run player Horde3 disconnect
