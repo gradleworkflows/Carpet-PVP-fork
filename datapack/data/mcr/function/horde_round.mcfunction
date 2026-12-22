@@ -15,6 +15,16 @@ execute if entity @a[name=Horde7] run player Horde7 disconnect
 execute if entity @a[name=Horde8] run player Horde8 disconnect
 execute if entity @a[name=Horde9] run player Horde9 disconnect
 execute if entity @a[name=Horde10] run player Horde10 disconnect
+scoreboard players set Horde1 mcr.hx 0
+scoreboard players set Horde2 mcr.hx 0
+scoreboard players set Horde3 mcr.hx 0
+scoreboard players set Horde4 mcr.hx 0
+scoreboard players set Horde5 mcr.hx 0
+scoreboard players set Horde6 mcr.hx 0
+scoreboard players set Horde7 mcr.hx 0
+scoreboard players set Horde8 mcr.hx 0
+scoreboard players set Horde9 mcr.hx 0
+scoreboard players set Horde10 mcr.hx 0
 function mcr:safe_off
 carpet optimizedTNT true
 effect clear @a
