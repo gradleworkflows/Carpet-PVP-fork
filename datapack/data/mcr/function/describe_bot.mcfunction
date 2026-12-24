@@ -26,7 +26,7 @@ execute if score @s mcr.ar matches 2 run data modify storage mcr:r style set val
 execute if score @s mcr.ar matches 3 run data modify storage mcr:r style set value "aerial"
 execute if score @s mcr.ar matches 4 run data modify storage mcr:r style set value "crossbow + TNT cart"
 execute if score @s mcr.ar matches 5 run data modify storage mcr:r style set value "crossbow hexer (debuff arrows)"
-execute if score #bstyle mcr.cfg matches 2 run data modify storage mcr:r style set value "sword duelist (shield + webs)"
+execute if score #bstyle mcr.cfg matches 2 run data modify storage mcr:r style set value "sword duelist (shield, no webs)"
 data modify storage mcr:r weak set value "none"
 execute if score @s mcr.w matches 0 run data modify storage mcr:r weak set value "slow reactions"
 execute if score @s mcr.w matches 1 run data modify storage mcr:r weak set value "sloppy aim"
@@ -35,3 +35,4 @@ execute if score @s mcr.w matches 3 run data modify storage mcr:r weak set value
 execute if score @s mcr.w matches 4 run data modify storage mcr:r weak set value "no wind charge play"
 execute if score @s mcr.w matches 5 run data modify storage mcr:r weak set value "cannot handle dives"
 execute if score @s mcr.w matches 6 run data modify storage mcr:r weak set value "never pearls"
+execute if score #bstyle mcr.cfg matches 5 run data modify storage mcr:r style set value "sword + webs (shield + webs when you close in)"

@@ -38,19 +38,21 @@ public final class WebTrap
     /** How far ahead of the target's walk the web goes, in blocks. */
     private static final double LEAD = 1.6D;
     /** How far from the bot's eye a web can be put down, in blocks. */
-    private static final double REACH = 4.5D;
+    private static final double REACH = 3.2D;
     /** The nearest a web may be put to the bot's own feet, in blocks, so the bot does not web itself. */
     private static final double KEEP_OFF = 2.3D;
     /** Horizontal speed above which a target counts as walking, in blocks per tick. */
     private static final double WALKING = 0.05D;
     /** Ticks between two webs, and the random extra on top of it. */
-    private static final int COOLDOWN = 8;
-    private static final int JITTER = 7;
+    private static final int COOLDOWN = 30;
+    private static final int JITTER = 30;
+    /** The webs only start once the target is this close, in blocks: nobody webs a target that is far off. */
+    private static final double ENGAGE = 4.6D;
     /** Ticks a web stays up before it is taken away: twenty seconds. */
     private static final int LIFE = 400;
     /** How close to the target an older web of the bot's has to be to count as one still in the way, and how many may be. */
     private static final double ACTIVE_RADIUS = 6.0D;
-    private static final int MAX_ACTIVE = 5;
+    private static final int MAX_ACTIVE = 2;
     /** The most webs of the bot's kept on the whole level; the oldest go first. */
     private static final int MAX_TOTAL = 40;
 
@@ -62,6 +64,8 @@ public final class WebTrap
 
     private final EntityPlayerMPFake bot;
     private long next;
+    /** The tick the target came inside {@link #ENGAGE}, or -1 while it is outside it. */
+    private long engagedSince = -1;
 
     public WebTrap(EntityPlayerMPFake bot)
     {
@@ -73,6 +77,17 @@ public final class WebTrap
     {
         if (!cfg.flag("sword.webs") || target == null || !(bot.level() instanceof ServerLevel level)) return;
         long now = level.getGameTime();
+        // Webs only go down once the target has come close, after a short beat of reaction, never ahead of the fight.
+        if (bot.distanceTo(target) > ENGAGE)
+        {
+            engagedSince = -1;
+            return;
+        }
+        if (engagedSince < 0)
+        {
+            engagedSince = now;
+            next = Math.max(next, now + 8 + bot.getRandom().nextInt(12));
+        }
         if (now < next) return;
         // A target in the air is not webbed: the web has to be on the ground where it will land.
         if (!target.onGround() || target.isFallFlying()) return;
@@ -146,30 +161,7 @@ public final class WebTrap
             out.add(BlockPos.containing(target.getX() + velocity.x / speed * LEAD, target.getY(),
                     target.getZ() + velocity.z / speed * LEAD));
         }
-        List<BlockPos> around = new ArrayList<>();
-        BlockPos at = target.blockPosition();
-        around.add(at);
-        around.add(at.north());
-        around.add(at.south());
-        around.add(at.east());
-        around.add(at.west());
-        for (int i = around.size() - 1; i > 0; i--)
-        {
-            int j = random.nextInt(i + 1);
-            BlockPos swap = around.get(i);
-            around.set(i, around.get(j));
-            around.set(j, swap);
-        }
-        out.addAll(around);
-
-        double dx = target.getX() - bot.getX();
-        double dz = target.getZ() - bot.getZ();
-        double flat = Math.hypot(dx, dz);
-        if (flat > 3.0D)
-        {
-            double step = Math.min(3.4D, flat - 1.0D);
-            out.add(BlockPos.containing(bot.getX() + dx / flat * step, bot.getY(), bot.getZ() + dz / flat * step));
-        }
+        out.add(target.blockPosition());
         return out;
     }
 

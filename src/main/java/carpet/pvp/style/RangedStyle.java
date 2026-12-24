@@ -65,7 +65,12 @@ public final class RangedStyle implements BotStyle
     private final Bow bow;
     private final Throw throwing;
     private final Spear spear;
+    /** Ticks the target has to have been on the ground before a cart is laid for it. */
+    private static final int CART_GROUND_TICKS = 10;
     private final TntCart cart;
+    /** Ticks the target has been standing on the ground, which is when a cart is worth laying. */
+    private int groundTicks;
+    private final Perception.Snapshot ahead = new Perception.Snapshot();
     private final Kiting kiting;
 
     private BotBody body;
@@ -108,6 +113,7 @@ public final class RangedStyle implements BotStyle
         }
         loadout.refresh();
         cart.tick();
+        groundTicks = seen.onGround ? groundTicks + 1 : 0;
         gap = horizontal(me, seen);
         live = bot.distanceTo(target);
         if (cart.spent(loadout))
@@ -222,7 +228,8 @@ public final class RangedStyle implements BotStyle
         }
         // A rocket flies straight at its own speed, an arrow falls: the aim is solved for what is in the crossbow.
         boolean firework = charged ? ArrowPick.loaded(crossbow) : pickedFirework;
-        ProjectileAim.Aim aim = firework ? bow.crossbowFireworkAt(seen) : bow.crossbowAt(seen);
+        Perception.Snapshot lead = leadOf();
+        ProjectileAim.Aim aim = firework ? bow.crossbowFireworkAt(lead) : bow.crossbowAt(lead);
         if (!aim.solved)
         {
             body.releaseItem();
@@ -553,8 +560,25 @@ public final class RangedStyle implements BotStyle
     private boolean wantsCart()
     {
         return cfg.flag("ranged.tntcart") && atLeast(BotPvpConfig.Difficulty.SKILLED)
+                && groundTicks >= CART_GROUND_TICKS
                 && loadout.cart >= 0 && loadout.rails >= 0 && loadout.ignites && loadout.arrows > 0
                 && cart.plan(me, seen, difficulty(), loadout);
+    }
+
+    /**
+     * The target as it is now, not as it was a reaction ago: the seen snapshot is old by the reaction delay and the
+     * ping, and a target that runs, strafes or flies has moved on that far, so aiming at it where it was puts every
+     * shot behind it. Its motion carries it forward the same number of ticks.
+     */
+    private Perception.Snapshot leadOf()
+    {
+        int late = cfg.reactionDelay + cfg.pingTicks;
+        if (late <= 0) return seen;
+        ahead.copyFrom(seen);
+        ahead.x += seen.vx * late;
+        ahead.z += seen.vz * late;
+        if (!seen.onGround) ahead.y += seen.vy * late;
+        return ahead;
     }
 
     private boolean atLeast(BotPvpConfig.Difficulty wanted)

@@ -40,6 +40,7 @@ execute if score @s mcr.menu matches 701 run function mcr:bstyle_1
 execute if score @s mcr.menu matches 702 run function mcr:bstyle_2
 execute if score @s mcr.menu matches 703 run function mcr:bstyle_3
 execute if score @s mcr.menu matches 704 run function mcr:bstyle_4
+execute if score @s mcr.menu matches 705 run function mcr:bstyle_5
 execute if score @s mcr.menu matches 800 run function mcr:big_build
 execute if score @s mcr.menu matches 801 run function mcr:big_center
 execute if score @s mcr.menu matches 802 run function mcr:big_restore

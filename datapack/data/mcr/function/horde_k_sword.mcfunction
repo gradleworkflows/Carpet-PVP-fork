@@ -29,7 +29,7 @@ $item replace entity $(n) inventory.6 with minecraft:splash_potion[potion_conten
 $item replace entity $(n) inventory.7 with minecraft:splash_potion[potion_contents={potion:"minecraft:strong_swiftness"}]
 $bot option $(n) combatstyle melee
 $bot option $(n) prefersword true
-$bot option $(n) sword.webs true
+$bot option $(n) sword.webs false
 $bot option $(n) shieldplay true
 $bot option $(n) autoshield true
 $bot option $(n) sword.macedefense true

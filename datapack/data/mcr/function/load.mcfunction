@@ -30,7 +30,7 @@ execute unless data storage mcr:layout mace run function mcr:layout_default
 execute unless data storage mcr:kitdb list run data modify storage mcr:kitdb list set value []
 execute unless score #kid mcr.cfg matches 0.. run scoreboard players set #kid mcr.cfg 0
 execute unless score #restock mcr.cfg matches 0..1 run scoreboard players set #restock mcr.cfg 1
-execute unless score #bstyle mcr.cfg matches 0..4 run scoreboard players set #bstyle mcr.cfg 0
+execute unless score #bstyle mcr.cfg matches 0..5 run scoreboard players set #bstyle mcr.cfg 0
 execute unless score #safeboom mcr.cfg matches 0..1 run scoreboard players set #safeboom mcr.cfg 1
 execute unless score #hn mcr.cfg matches 1..10 run scoreboard players set #hn mcr.cfg 3
 execute unless score #hkit mcr.cfg matches 0..4 run scoreboard players set #hkit mcr.cfg 0

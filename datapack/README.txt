@@ -147,3 +147,8 @@ ARENAS (one round system)
  Menu: Arena [Small] [Big]. Same rounds, prep time, first-to-N, auto next round and score in both.
  Big arena: Enemies [1..10], enemy kit = the Bot style buttons (Auto = mixed). Crossbow + TNT cart only works in the big arena.
  Start any game as usual (Game: First to N / endless). Stop and Lobby end big-arena fights too.
+
+SWORD MODES (changed)
+ Bot style menu: [Sword duelist] is now sword + shield with NO cobwebs (most players). [Sword + webs] (trigger 705, mcr:bstyle_5) is the pro
+ version: it only webs you once you are within ~4.6 blocks, after a short reaction beat, 2 webs at most, 3.2 block reach, slow cooldown.
+ Crossbow + cart: the bot only lays a cart once you have been standing on the ground for half a second.
